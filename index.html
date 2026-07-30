@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3a5b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.svg"><link rel="stylesheet" href="style.css">
+  <title>Contrats Alerte</title>
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar"><div class="brand"><span class="brand-icon">✓</span><div><strong>Contrats</strong><small>Alerte</small></div></div>
+    <nav><button class="nav active" data-view="dashboard">▦ <span>Tableau de bord</span></button><button class="nav" data-view="workers">♙ <span>Travailleurs</span></button><button class="nav" data-view="contracts">▤ <span>Contrats</span></button><button class="nav" data-view="alerts">◉ <span>Alertes</span><b id="alertBadge"></b></button></nav>
+    <div class="side-bottom"><span class="avatar">JD</span><div><b>Administrateur</b><small>Contrats Alerte</small></div></div>
+  </aside>
+  <main><header><button class="menu" id="menuBtn">☰</button><div><p id="greeting">Bonjour</p><h1 id="title">Tableau de bord</h1></div><div class="header-actions"><button class="bell" data-view="alerts">♢<i id="topAlertBadge"></i></button><button id="installBtn" class="install hidden">Installer l'application</button><button class="primary" id="newBtn">＋ <span>Nouveau contrat</span></button></div></header>
+  <section id="dashboard" class="view active"></section><section id="workers" class="view"></section><section id="contracts" class="view"></section><section id="alerts" class="view"></section></main>
+</div>
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="close" id="closeModal">×</button><h2 id="modalTitle">Nouveau contrat</h2><form id="contractForm"><div class="form-grid"><label>Travailleur<input required name="name" placeholder="Nom et prénom"></label><label>Sexe<select name="sex"><option>Homme</option><option>Femme</option></select></label><label>Service<input required name="service" placeholder="Ex. Ressources humaines"></label><label>Type de contrat<select name="type"><option>CDD</option><option>Prestation</option><option>Stage</option></select></label><label>Date de début<input required type="date" name="start" id="startDate"></label><label>Durée<input type="number" name="duration" id="duration" min="1" placeholder="Ex. 6"></label><label>Unité de durée<select name="durationUnit" id="durationUnit"><option value="months">Mois</option><option value="weeks">Semaines</option><option value="days">Jours</option></select></label><label>Date de fin<input required type="date" name="end" id="endDate" readonly></label><label>Nombre de renouvellements<input name="renewals" type="number" min="0" value="0"></label><label>Référence (facultatif)<input name="reference" placeholder="CDD-2026-001"></label></div><div class="form-actions"><button type="button" class="secondary" id="cancelBtn">Annuler</button><button class="primary" type="submit">Enregistrer le contrat</button></div></form></div></div>
+<script src="app.js"></script></body></html>
