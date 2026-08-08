@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Amadia RH">
+  <rect width="192" height="192" rx="42" fill="#0f4c5c"/>
+  <path d="M84 40h24v32h32v24h-32v32H84V96H52V72h32z" fill="#7fe3d0"/>
+  <rect x="52" y="140" width="88" height="12" rx="6" fill="#ffffff" opacity=".85"/>
+</svg>

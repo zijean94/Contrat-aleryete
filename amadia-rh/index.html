@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f4c5c">
+<meta name="description" content="Gestion du personnel, des contrats et du turn-over — Centre médico-chirurgical Amadia Hwaradugu.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<title>Amadia RH — Gestion du personnel</title>
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="rail" id="rail" aria-label="Navigation principale">
+    <div class="logo">
+      <span class="mark" aria-hidden="true">✚</span>
+      <div><b>Amadia RH</b><small>Amadia Hwaradugu</small></div>
+    </div>
+
+    <nav>
+      <p class="rail-title">Pilotage</p>
+      <button class="nav on" data-vue="bord"><span aria-hidden="true">▦</span> Tableau de bord</button>
+      <button class="nav" data-vue="stats"><span aria-hidden="true">◕</span> Statistiques</button>
+      <button class="nav" data-vue="turnover"><span aria-hidden="true">⇄</span> Turn-over</button>
+
+      <p class="rail-title">Dossiers du personnel</p>
+      <button class="nav" data-vue="permanents"><span aria-hidden="true">▤</span> CDI &amp; CDD</button>
+      <button class="nav" data-vue="prestations"><span aria-hidden="true">◫</span> Prestations</button>
+      <button class="nav" data-vue="stages"><span aria-hidden="true">◇</span> Stages</button>
+
+      <p class="rail-title">Données</p>
+      <button class="nav" data-vue="donnees"><span aria-hidden="true">⛁</span> Sauvegarde</button>
+    </nav>
+
+    <div class="rail-foot">
+      <i aria-hidden="true">DRH</i>
+      <div><b>Direction RH</b><small>Amadia Hwaradugu</small></div>
+    </div>
+  </aside>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main>
+    <header>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu">☰</button>
+      <div class="titre">
+        <p>Centre médico-chirurgical Amadia Hwaradugu</p>
+        <h1 id="titrePage">Tableau de bord</h1>
+      </div>
+      <div class="actions">
+        <button class="ghost caché" id="btnInstaller">Installer</button>
+        <button class="primaire" id="btnNouveau">＋ Nouvel agent</button>
+      </div>
+    </header>
+
+    <section class="vue on" id="vue-bord"></section>
+    <section class="vue" id="vue-stats"></section>
+    <section class="vue" id="vue-turnover"></section>
+    <section class="vue" id="vue-permanents"></section>
+    <section class="vue" id="vue-prestations"></section>
+    <section class="vue" id="vue-stages"></section>
+    <section class="vue" id="vue-donnees"></section>
+
+    <footer>Amadia RH — les données restent enregistrées sur cet appareil.</footer>
+  </main>
+</div>
+
+<!-- Fiche agent -->
+<div class="modale caché" id="modale" role="dialog" aria-modal="true" aria-labelledby="titreModale">
+  <div class="carte-modale">
+    <button class="fermer" id="btnFermer" aria-label="Fermer">×</button>
+    <span class="chapeau">Dossier individuel</span>
+    <h2 id="titreModale">Nouvel agent</h2>
+
+    <form id="fiche" novalidate>
+      <fieldset>
+        <legend>Identité</legend>
+        <div class="grille">
+          <label>Prénom <input name="prenom" required autocomplete="given-name"></label>
+          <label>Nom <input name="nom" required autocomplete="family-name"></label>
+          <label>Matricule <em>(facultatif)</em> <input name="matricule"></label>
+          <label>Sexe
+            <select name="sexe">
+              <option>Femme</option>
+              <option>Homme</option>
+              <option>Non précisé</option>
+            </select>
+          </label>
+          <label>Date de naissance <input name="naissance" id="naissance" type="date" autocomplete="bday"></label>
+          <label>Année de naissance <em>(si date inconnue)</em>
+            <input name="anneeNaissance" type="number" min="1900" max="2100" inputmode="numeric">
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Affectation</legend>
+        <div class="grille">
+          <label>Service <input name="service" id="service" list="listeServices" required></label>
+          <datalist id="listeServices"></datalist>
+          <label>Poste occupé <em>(facultatif)</em> <input name="poste" list="listePostes"></label>
+          <datalist id="listePostes"></datalist>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contrat</legend>
+        <div class="grille">
+          <label>Type de contrat
+            <select name="type" id="type">
+              <option value="CDI">CDI — durée indéterminée</option>
+              <option value="CDD">CDD — durée déterminée</option>
+              <option value="Prestation">Prestation</option>
+              <option value="Stage">Stage</option>
+            </select>
+          </label>
+          <label>Référence du contrat <em>(facultatif)</em> <input name="reference"></label>
+          <label>Date de début <input name="debut" id="debut" type="date" required></label>
+          <label id="champRenouvellements">Renouvellements <input name="renouvellements" id="renouvellements" type="number" min="0" value="0"></label>
+          <label class="duree" id="champAnnees">Durée — années <input name="annees" id="annees" type="number" min="0" max="60" value="0"></label>
+          <label class="duree" id="champMois">Durée — mois <input name="mois" id="mois" type="number" min="0" max="720" value="0"></label>
+          <label id="champFin">Date de fin <em>(calculée, modifiable)</em> <input name="fin" id="fin" type="date"></label>
+        </div>
+        <p class="aide" id="regle"></p>
+        <p class="resume" id="resumeDuree" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Départ <em>(à renseigner le moment venu)</em></legend>
+        <div class="grille">
+          <label>Date de départ <input name="dateSortie" id="dateSortie" type="date"></label>
+          <label>Motif du départ
+            <select name="motifSortie" id="motifSortie"><option value="">—</option></select>
+          </label>
+        </div>
+        <p class="aide">Un départ enregistré retire l’agent de l’effectif et alimente le calcul du turn-over.</p>
+      </fieldset>
+
+      <p class="erreur" id="erreur" role="alert"></p>
+
+      <div class="boutons">
+        <button type="button" class="danger caché" id="btnSupprimer">Supprimer</button>
+        <span class="espace"></span>
+        <button type="button" class="ghost" id="btnAnnuler">Annuler</button>
+        <button type="submit" class="primaire">Enregistrer</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="hr.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
